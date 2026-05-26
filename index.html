@@ -4,10 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مساندة - خدمات منزلية</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17041489776"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17041489776');
+    </script>
+
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
       :root {
         --primary: #1a7a5e;
         --primary-light: #e8f5f0;
@@ -18,276 +27,69 @@
         --card: #ffffff;
         --border: #e5e7eb;
       }
+      body { font-family: 'Tajawal', Tahoma, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 
-      body {
-        font-family: 'Tajawal', Tahoma, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        overflow-x: hidden;
-      }
-
-      /* ---- NAVBAR ---- */
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        background: rgba(250,249,247,0.95);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-inner {
-        max-width: 1200px;
-        margin: auto;
-        padding: 0 24px;
-        height: 64px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .logo {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none;
-      }
-      .logo-icon {
-        width: 36px; height: 36px;
-        background: var(--primary);
-        border-radius: 10px;
-        display: flex; align-items: center; justify-content: center;
-      }
-      .logo-icon svg { color: white; }
-      .logo-text {
-        font-size: 20px;
-        font-weight: 800;
-        color: var(--text);
-      }
-      .btn-nav {
-        background: var(--primary);
-        color: white;
-        padding: 10px 24px;
-        border-radius: 50px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 15px;
-        transition: background 0.2s, transform 0.2s;
-      }
+      /* NAVBAR */
+      header { position: sticky; top: 0; z-index: 100; background: rgba(250,249,247,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+      .nav-inner { max-width: 1200px; margin: auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+      .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+      .logo-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+      .logo-text { font-size: 20px; font-weight: 800; color: var(--text); }
+      .btn-nav { background: var(--primary); color: white; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 15px; transition: background 0.2s, transform 0.2s; }
       .btn-nav:hover { background: #155f49; transform: scale(1.03); }
 
-      /* ---- HERO ---- */
-      .hero {
-        padding: 80px 24px 100px;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(rgba(26,122,94,0.08) 1px, transparent 1px);
-        background-size: 32px 32px;
-        z-index: 0;
-      }
-      .hero-inner {
-        max-width: 1200px;
-        margin: auto;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        align-items: center;
-        position: relative;
-        z-index: 1;
-      }
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(200,151,43,0.15);
-        color: var(--secondary);
-        padding: 6px 14px;
-        border-radius: 50px;
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 20px;
-      }
+      /* HERO */
+      .hero { padding: 80px 24px 100px; position: relative; overflow: hidden; }
+      .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(26,122,94,0.08) 1px, transparent 1px); background-size: 32px 32px; z-index: 0; }
+      .hero-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+      .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,151,43,0.15); color: var(--secondary); padding: 6px 14px; border-radius: 50px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
       .hero-badge span { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); display: inline-block; }
-      h1 {
-        font-size: clamp(32px, 4vw, 54px);
-        font-weight: 900;
-        line-height: 1.25;
-        margin-bottom: 20px;
-        color: var(--text);
-      }
+      h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 900; line-height: 1.25; margin-bottom: 20px; }
       h1 .highlight { color: var(--primary); }
-      .hero-p {
-        font-size: 17px;
-        color: var(--muted);
-        line-height: 1.9;
-        margin-bottom: 32px;
-      }
-      .btn-main {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--primary);
-        color: white;
-        padding: 16px 36px;
-        border-radius: 50px;
-        font-size: 17px;
-        font-weight: 700;
-        text-decoration: none;
-        transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-        box-shadow: 0 4px 20px rgba(26,122,94,0.3);
-      }
+      .hero-p { font-size: 17px; color: var(--muted); line-height: 1.9; margin-bottom: 32px; }
+      .btn-main { display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: white; padding: 16px 36px; border-radius: 50px; font-size: 17px; font-weight: 700; text-decoration: none; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(26,122,94,0.3); }
       .btn-main:hover { background: #155f49; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,122,94,0.35); }
-      .btn-main svg { width: 18px; height: 18px; }
-
-      .hero-img-wrap {
-        position: relative;
-      }
-      .hero-img-box {
-        border-radius: 28px;
-        overflow: hidden;
-        box-shadow: 0 25px 60px rgba(0,0,0,0.15);
-        aspect-ratio: 4/3;
-        position: relative;
-      }
-      .hero-img-box img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-      .hero-img-box::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg, rgba(26,122,94,0.2), transparent);
-      }
-      .hero-badge-float {
-        position: absolute;
-        top: 25%;
-        right: -16px;
-        background: white;
-        padding: 12px 16px;
-        border-radius: 16px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        animation: bob 3s ease-in-out infinite;
-      }
-      .hero-badge-float .icon-wrap {
-        width: 40px; height: 40px;
-        border-radius: 50%;
-        background: #dcfce7;
-        display: flex; align-items: center; justify-content: center;
-      }
-      .hero-badge-float .icon-wrap svg { color: #16a34a; width: 22px; height: 22px; }
+      .hero-img-wrap { position: relative; }
+      .hero-img-box { border-radius: 28px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.15); aspect-ratio: 4/3; position: relative; }
+      .hero-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hero-img-box::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26,122,94,0.2), transparent); }
+      .hero-badge-float { position: absolute; top: 25%; right: -16px; background: white; padding: 12px 16px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); display: flex; align-items: center; gap: 12px; animation: bob 3s ease-in-out infinite; }
+      .hero-badge-float .icon-wrap { width: 40px; height: 40px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; }
       .hero-badge-float p { font-size: 13px; font-weight: 700; }
-      .hero-badge-float span { font-size: 11px; color: var(--muted); }
+      .hero-badge-float small { font-size: 11px; color: var(--muted); }
       @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-      /* ---- FEATURES ---- */
-      .features {
-        padding: 80px 24px;
-        background: #f3f4f6;
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-      }
+      /* FEATURES */
+      .features { padding: 80px 24px; background: #f3f4f6; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
       .features-inner { max-width: 1200px; margin: auto; }
-      .section-title {
-        text-align: center;
-        margin-bottom: 56px;
-      }
-      .section-title h2 {
-        font-size: clamp(26px, 3vw, 38px);
-        font-weight: 800;
-        margin-bottom: 12px;
-      }
+      .section-title { text-align: center; margin-bottom: 56px; }
+      .section-title h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 800; margin-bottom: 12px; }
       .section-title p { font-size: 17px; color: var(--muted); }
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
-      }
-      .feature-card {
-        background: white;
-        border-radius: 20px;
-        padding: 28px;
-        box-shadow: 0 2px 12px rgba(0,0,0,0.05);
-        border: 1px solid var(--border);
-        transition: box-shadow 0.2s, transform 0.2s;
-      }
+      .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .feature-card { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); border: 1px solid var(--border); transition: box-shadow 0.2s, transform 0.2s; }
       .feature-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); transform: translateY(-4px); }
-      .feature-icon {
-        width: 56px; height: 56px;
-        background: var(--primary-light);
-        border-radius: 14px;
-        display: flex; align-items: center; justify-content: center;
-        margin-bottom: 20px;
-      }
+      .feature-icon { width: 56px; height: 56px; background: var(--primary-light); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
       .feature-icon svg { width: 24px; height: 24px; color: var(--primary); }
       .feature-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
       .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
 
-      /* ---- FOOTER ---- */
-      footer {
-        background: #1a1a1a;
-        color: white;
-        padding: 40px 24px;
-      }
-      .footer-inner {
-        max-width: 1200px;
-        margin: auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
+      /* FOOTER */
+      footer { background: #1a1a1a; color: white; padding: 40px 24px; }
+      .footer-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
       .footer-logo { display: flex; align-items: center; gap: 10px; }
-      .footer-logo-icon {
-        width: 34px; height: 34px;
-        background: var(--primary);
-        border-radius: 8px;
-        display: flex; align-items: center; justify-content: center;
-      }
+      .footer-logo-icon { width: 34px; height: 34px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
       .footer-copy { font-size: 13px; color: #9ca3af; }
 
-      /* ---- FLOATING WHATSAPP ---- */
-      .wa-float {
-        position: fixed;
-        bottom: 24px;
-        left: 24px;
-        z-index: 200;
-        background: #25D366;
-        color: white;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 22px;
-        border-radius: 50px;
-        font-size: 15px;
-        font-weight: 700;
-        text-decoration: none;
-        box-shadow: 0 6px 24px rgba(37,211,102,0.4);
-        transition: background 0.2s, transform 0.2s;
-      }
+      /* FLOATING WHATSAPP */
+      .wa-float { position: fixed; bottom: 24px; left: 24px; z-index: 200; background: #25D366; color: white; display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 50px; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: background 0.2s, transform 0.2s; font-family: 'Tajawal', sans-serif; }
       .wa-float:hover { background: #1ebe5d; transform: scale(1.05); }
       .wa-float svg { width: 22px; height: 22px; }
 
-      /* ---- RESPONSIVE ---- */
-      @media (max-width: 900px) {
-        .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-        .hero-img-wrap { display: none; }
-        .features-grid { grid-template-columns: repeat(2, 1fr); }
-      }
-      @media (max-width: 540px) {
-        .features-grid { grid-template-columns: 1fr; }
-        .footer-inner { flex-direction: column; text-align: center; }
-      }
+      /* RESPONSIVE */
+      @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; gap: 40px; } .hero-img-wrap { display: none; } .features-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 540px) { .features-grid { grid-template-columns: 1fr; } .footer-inner { flex-direction: column; text-align: center; } }
 
-      /* ---- SCROLL ANIMATIONS ---- */
+      /* ANIMATIONS */
       .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
       .fade-in.visible { opacity: 1; transform: translateY(0); }
     </style>
@@ -313,15 +115,12 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <div class="hero-badge">
-          <span></span>
-          خدمات موثوقة في السعودية
-        </div>
+        <div class="hero-badge"><span></span>خدمات موثوقة في السعودية</div>
         <h1>خدمات منزلية <span class="highlight">مساندة</span> للعائلات داخل السعودية</h1>
         <p class="hero-p">منصّة تساعد العائلات على تنظيم احتياجات المنزل وخدماته اليومية بطريقة أسهل وأكثر راحة. نوفر حلولًا مساندة للمنزل مع متابعة مستمرة وتجربة استخدام بسيطة عبر الإنترنت.</p>
         <a href="https://wa.me/message/D25PLZOYASUMK1" target="_blank" rel="noopener noreferrer" class="btn-main">
           احجز خدمة منزلية الآن
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" width="18" height="18">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
           </svg>
         </a>
@@ -332,14 +131,11 @@
         </div>
         <div class="hero-badge-float">
           <div class="icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#16a34a" width="22" height="22">
               <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/>
             </svg>
           </div>
-          <div>
-            <p>خدمة معتمدة</p>
-            <span>موثوقية عالية</span>
-          </div>
+          <div><p>خدمة معتمدة</p><small>موثوقية عالية</small></div>
         </div>
       </div>
     </div>
@@ -355,37 +151,28 @@
       <div class="features-grid">
         <div class="feature-card fade-in">
           <div class="feature-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
-            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
           </div>
           <h3>حلول منزلية مرنة</h3>
           <p>خدمات مساندة متنوعة تناسب احتياجات العائلات المختلفة.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
           </div>
           <h3>حجز إلكتروني سريع</h3>
           <p>تجربة حجز سهلة وسريعة عبر الموقع خلال دقائق.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
-            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
           </div>
           <h3>متوفرة في عدة مدن</h3>
           <p>دعم للعائلات في أكثر من مدينة داخل المملكة.</p>
         </div>
         <div class="feature-card fade-in">
           <div class="feature-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
-            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
           </div>
           <h3>متابعة مستمرة</h3>
           <p>اهتمام بالتفاصيل وجودة الخدمة وتجربة المستخدم.</p>
@@ -418,11 +205,10 @@
   </a>
 
   <script>
-    // Scroll fade-in animation
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry, i) => {
         if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
           observer.unobserve(entry.target);
         }
       });
